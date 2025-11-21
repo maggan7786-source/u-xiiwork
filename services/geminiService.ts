@@ -13,8 +13,13 @@ export const analyzeWellness = async (userData: UserData): Promise<AIAnalysisRes
   const prompt = `
     Act as an expert Eastern herbalist and modern wellness coach named "Üxii".
     Analyze the following user data to determine their "Body-Mind Type" (e.g., Anxiety Type, Fatigue Type, Cold-Deficiency Type, Yin-Deficiency Fire Type, etc.).
-    Provide 3 key insights and 3 specific ritual recommendations based on their preferred duration and needs.
     
+    **Crucial Requirement**:
+    Provide 3 to 5 specific ritual recommendations. 
+    These rituals MUST specifically match the user's preferred time durations (${userData.ritualTime.join(", ")}). 
+    If the user selected multiple times, provide rituals that fit those different time slots (e.g. one 3 min, one 9 min).
+    Ensure variety in the types of rituals (include at least 3 different types such as Aromatherapy, Tea/Herbal Drink, Foot Bath, Acupressure/Massage, Breathing/Meditation, etc.).
+
     User Data:
     Nickname: ${userData.nickname}
     Work: ${userData.workType}, Rhythm: ${userData.schedule}
@@ -22,10 +27,10 @@ export const analyzeWellness = async (userData: UserData): Promise<AIAnalysisRes
     Symptoms: ${userData.constitutionSymptoms.join(", ")}
     Emotion: Stress(${userData.stressLevel}/10), Anxiety(${userData.anxietyLevel}/10)
     Sleep: ${userData.sleepDuration}, Issues: ${userData.sleepState.join(", ")}
-    Habits: Caffeine(${userData.caffeine}), Water(${userData.waterIntake})
+    Habits: Caffeine(${userData.caffeine}), Water(${userData.waterIntake}), Relax Methods(${userData.relaxMethod.join(", ")})
     Ritual Goal: ${userData.ritualGoal}
     Preferred Ritual Types: ${userData.rituals.join(", ")}
-    Preferred Time: ${userData.ritualTime}
+    Preferred Times: ${userData.ritualTime.join(", ")}
     
     Tone: Warm, empathetic, soothing, like a best friend ("閨蜜"). Use traditional Chinese medicine concepts gently.
     Language: Traditional Chinese (Taiwan).
@@ -57,7 +62,7 @@ export const analyzeWellness = async (userData: UserData): Promise<AIAnalysisRes
               items: {
                 type: Type.OBJECT,
                 properties: {
-                  duration: { type: Type.STRING, description: "e.g. 3 min, 5 min" },
+                  duration: { type: Type.STRING, description: "The duration matching one of the user's choices (e.g. 3 min, 9 min)" },
                   name: { type: Type.STRING },
                   description: { type: Type.STRING },
                   instruction: { type: Type.STRING, description: "Brief how-to" },
@@ -86,7 +91,9 @@ export const analyzeWellness = async (userData: UserData): Promise<AIAnalysisRes
         { title: "情緒釋放", description: "給自己一點空間釋放壓力。" }
       ],
       rituals: [
-        { duration: "3 分鐘", name: "深呼吸", description: "簡單的呼吸練習", instruction: "吸氣4秒，憋氣7秒，吐氣8秒。" }
+        { duration: "3 min", name: "深呼吸", description: "簡單的呼吸練習", instruction: "吸氣4秒，憋氣7秒，吐氣8秒。" },
+        { duration: "5 min", name: "舒緩伸展", description: "放鬆肩頸", instruction: "緩慢轉動頭部，放鬆肩膀。" },
+        { duration: "7 min", name: "溫熱茶飲", description: "暖身補氣", instruction: "喝一杯溫熱的枸杞紅棗茶。" }
       ]
     };
   }

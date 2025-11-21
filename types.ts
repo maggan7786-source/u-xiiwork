@@ -36,12 +36,12 @@ export interface UserData {
   caffeine: string;
   waterIntake: string;
   exercise: string;
-  relaxMethod: string;
+  relaxMethod: string[]; // Changed to array for multi-select
 
   // Page 5: Preferences
   rituals: string[];
   ritualGoal: string;
-  ritualTime: string;
+  ritualTime: string[]; // Changed to array for multi-select
 
   // Page 7: Lead
   email?: string;

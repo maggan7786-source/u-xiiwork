@@ -240,17 +240,25 @@ const StepHabits = ({ data, update, onNext }: { data: UserData, update: (d: Part
       </div>
 
       <div>
-        <h4 className="font-serif text-lg text-uxii-dark mb-3 flex items-center gap-2"><Leaf size={18}/> 放鬆方式</h4>
+        <h4 className="font-serif text-lg text-uxii-dark mb-3 flex items-center gap-2"><Leaf size={18}/> 放鬆方式（可複選）</h4>
         <div className="flex flex-wrap gap-2">
-          {['香氛', '喝茶', '音樂', '伸展', '冥想', '聊天', '滑手機'].map(opt => (
-             <button 
-             key={opt}
-             onClick={() => update({ relaxMethod: opt })}
-             className={`px-4 py-2 rounded-full text-sm border transition-colors ${data.relaxMethod === opt ? 'bg-uxii-brown text-white border-uxii-brown' : 'border-uxii-mist text-stone-600 hover:bg-white'}`}
-           >
-             {opt}
-           </button>
-          ))}
+          {['香氛', '喝茶', '音樂', '伸展', '冥想', '聊天', '滑手機'].map(opt => {
+             const isSelected = data.relaxMethod.includes(opt);
+             return (
+               <button 
+                 key={opt}
+                 onClick={() => {
+                   const newMethods = isSelected 
+                     ? data.relaxMethod.filter(m => m !== opt)
+                     : [...data.relaxMethod, opt];
+                   update({ relaxMethod: newMethods });
+                 }}
+                 className={`px-4 py-2 rounded-full text-sm border transition-colors ${isSelected ? 'bg-uxii-brown text-white border-uxii-brown' : 'border-uxii-mist text-stone-600 hover:bg-white'}`}
+               >
+                 {opt}
+               </button>
+             );
+          })}
         </div>
       </div>
 
@@ -276,17 +284,25 @@ const StepPreferences = ({ data, update, onSubmit }: { data: UserData, update: (
       </div>
 
       <div>
-        <h4 className="font-serif text-lg text-uxii-dark mb-3">理想的微儀式時間</h4>
-        <div className="flex justify-between gap-2 bg-white/40 p-2 rounded-2xl">
-          {['3 min', '5 min', '7 min', '9 min'].map(opt => (
-             <button 
-             key={opt}
-             onClick={() => update({ ritualTime: opt })}
-             className={`flex-1 py-3 rounded-xl font-medium transition-all ${data.ritualTime === opt ? 'bg-uxii-green text-white shadow-md' : 'text-stone-500 hover:bg-white/80'}`}
-           >
-             {opt}
-           </button>
-          ))}
+        <h4 className="font-serif text-lg text-uxii-dark mb-3">理想的微儀式時間（可複選）</h4>
+        <div className="flex flex-wrap gap-2 bg-white/40 p-2 rounded-2xl">
+          {['3 min', '5 min', '7 min', '9 min'].map(opt => {
+             const isSelected = data.ritualTime.includes(opt);
+             return (
+               <button 
+                 key={opt}
+                 onClick={() => {
+                   const newTimes = isSelected 
+                     ? data.ritualTime.filter(t => t !== opt)
+                     : [...data.ritualTime, opt];
+                   update({ ritualTime: newTimes });
+                 }}
+                 className={`flex-1 py-3 px-2 rounded-xl font-medium transition-all min-w-[80px] ${isSelected ? 'bg-uxii-green text-white shadow-md' : 'text-stone-500 hover:bg-white/80'}`}
+               >
+                 {opt}
+               </button>
+             );
+          })}
         </div>
       </div>
       
@@ -382,7 +398,7 @@ const StepResults = ({ result, userName }: { result: AIAnalysisResult, userName:
         </section>
 
         <div className="text-center space-y-4 pt-6">
-          <Button className="w-full md:w-auto">加入會員：開始身心平衡</Button>
+          <Button className="w-full md:w-auto">加入會員：保存儀式紀錄</Button>
           <p className="text-xs text-stone-400">Üxii悠息｜身心平衡調理所</p>
         </div>
       </div>
@@ -412,10 +428,10 @@ export default function App() {
     caffeine: '',
     waterIntake: '',
     exercise: '',
-    relaxMethod: '',
+    relaxMethod: [], // Initialized as empty array
     rituals: [],
     ritualGoal: '',
-    ritualTime: ''
+    ritualTime: [] // Initialized as empty array
   });
 
   const [analysisResult, setAnalysisResult] = useState<AIAnalysisResult | null>(null);
