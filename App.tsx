@@ -10,6 +10,14 @@ import { Button, RangeSlider, SectionTitle, SelectCard } from './components/UI';
 
 // --- Helper Components ---
 
+// Custom Logo Component to ensure it displays without external assets
+const Logo = () => (
+  <svg width="120" height="45" viewBox="0 0 120 45" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-10 w-auto md:h-12">
+    <text x="60" y="28" fontFamily='"Zen Maru Gothic", sans-serif' fontSize="32" fill="#2C3329" textAnchor="middle" fontWeight="bold">Üxii</text>
+    <text x="60" y="42" fontFamily='"Zen Maru Gothic", sans-serif' fontSize="9" fill="#5F6F52" textAnchor="middle" letterSpacing="0.3em" fontWeight="500">STUDIO</text>
+  </svg>
+);
+
 const StepHero = ({ onStart, onChangeName, name }: { onStart: () => void, onChangeName: (n: string) => void, name: string }) => (
   <div className="min-h-screen flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
     {/* Background Decorations */}
@@ -457,9 +465,12 @@ export default function App() {
       
       {/* Sticky Header */}
       {step > AppStep.HERO && step < AppStep.RESULTS && (
-        <div className="fixed top-0 left-0 w-full z-50 bg-uxii-cream/80 backdrop-blur-md border-b border-uxii-mist py-4 px-6 flex justify-between items-center">
-          <span className="font-serif font-bold text-uxii-green">Üxii</span>
-          <div className="h-1 w-32 bg-stone-200 rounded-full overflow-hidden">
+        <div className="fixed top-0 left-0 w-full z-50 bg-uxii-cream/80 backdrop-blur-md border-b border-uxii-mist py-3 px-6 flex items-center justify-center relative">
+          {/* Centered Logo using SVG Component */}
+          <Logo />
+          
+          {/* Progress Bar - Positioned Absolute Right to keep logo centered */}
+          <div className="absolute right-6 h-1 w-24 md:w-32 bg-stone-200 rounded-full overflow-hidden hidden md:block">
              <div 
               className="h-full bg-uxii-green transition-all duration-500" 
               style={{ width: `${(step / 5) * 100}%` }}
@@ -488,6 +499,7 @@ export default function App() {
 
           {step === AppStep.BODY_STATE && (
             <motion.div key="body" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+              {/* Fix: onNext should go to HABITS, not stay on BODY_STATE */}
               <StepBodyState data={userData} update={updateData} onNext={() => setStep(AppStep.HABITS)} />
             </motion.div>
           )}
